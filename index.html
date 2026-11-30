@@ -658,7 +658,6 @@ nav.top .lang-btn:hover{background:var(--violet);color:#fff}
       <div class="verdict"><a href="#il-rock" data-en="To the Israeli rock chapter ←">לפרק על הרוק הישראלי ←</a></div>
     </article>
   </div>
-  <div class="more-wrap"><button type="button" class="chip" id="about-more" aria-expanded="false" aria-controls="about-grid" data-en="Read the rest ▾">להמשך הסיפור ▾</button></div>
 </div></section>
 
 <section class="band" id="wall"><div class="wrap">
@@ -1314,7 +1313,6 @@ const OWNED=[...L.filter(r=>r[7]),...P];
 $('#deck').addEventListener('click',()=>{const d=$('#deck');d.classList.add('spin');setTimeout(()=>{d.classList.remove('spin');openAlbum(OWNED[Math.floor(Math.random()*OWNED.length)])},650)});
 $('#deck').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#deck').click()}});
 /* about: folded on phones */
-(function(){const g=$('#about-grid'),b=$('#about-more');g.classList.add('clip');b.onclick=()=>{const o=g.classList.toggle('clip');b.setAttribute('aria-expanded',!o);b.textContent=o?tx('להמשך הסיפור ▾','Read the rest ▾'):tx('לקפל ▴','Collapse ▴');if(o)g.scrollIntoView({block:'start'})}})();
 fromHash();
 setTimeout(()=>{need('TRK');need('ARX')},3000);
 if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
