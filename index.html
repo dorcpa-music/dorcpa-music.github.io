@@ -526,8 +526,8 @@ html[dir=ltr] .aside{border-right:0;border-left:3px solid var(--gold);padding-ri
 html[dir=ltr] tr.is-own td:first-child{box-shadow:inset 4px 0 0 var(--own)}
 html[dir=ltr] tr.is-via td:first-child{box-shadow:inset 4px 0 0 var(--via)}
 html[dir=ltr] tr.is-both td:first-child{box-shadow:inset 4px 0 0 var(--both)}
-nav.top .nav-end{position:sticky;inset-inline-end:0;margin-inline-start:auto;flex:none;display:flex;gap:8px;align-items:center;background:#fcfbff;padding-inline-start:10px}
-@media (max-width:1180px){nav.top .nav-end{box-shadow:-14px 0 14px -4px #fcfbff}}
+nav.top .nav-end{position:sticky;inset-inline-end:-18px;margin-inline-start:auto;margin-inline-end:-18px;padding-inline-end:18px;flex:none;display:flex;gap:8px;align-items:center;background:#fff;padding-inline-start:10px}
+@media (max-width:1180px){nav.top .nav-end{box-shadow:18px 0 16px -2px #fff}}
 @media (min-width:821px){nav.top .wrap{gap:18px}}
 nav.top .srch-btn{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700;color:#fff;background:var(--violet);border-radius:999px;padding:6px 14px;text-decoration:none;white-space:nowrap}
 nav.top .srch-btn:hover{filter:brightness(1.1)}
@@ -562,9 +562,9 @@ nav.top .lang-btn:hover{background:var(--violet);color:#fff}
   <a class="l" href="#playlist" data-en="Playlist">פלייליסט</a>
   <a class="l" href="#side-a" data-en="Albums">אלבומים</a>
   <a class="l" href="#side-b" data-en="Songs">שירים</a>
+  <a class="l" href="#news" data-en="What&#x27;s New">מה חדש</a>
   <a class="l" href="#il-rock" data-en="Israeli Rock">רוק ישראלי</a>
   <a class="l" href="#shelf" data-en="Off the Lists">מחוץ לרשימות</a>
-  <a class="l" href="#news" data-en="What&#x27;s New">מה חדש</a>
   <a class="l" href="#join" data-en="Email Updates">עדכונים במייל</a>
   <div class="nav-end"><a class="srch-btn" id="srch-btn" href="#library" aria-label="החיפוש המלא" data-en-aria="Full search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-en="Full search">חיפוש מלא</span></a><button type="button" class="lang-btn" id="lang-btn"></button></div>
 </div></nav>
@@ -655,7 +655,7 @@ nav.top .lang-btn:hover{background:var(--violet);color:#fff}
         <div><b>0</b><span data-en="Yehoram Gaon albums">אלבומים של יהורם גאון</span></div>
       </div>
       <div class="verdict" data-en="&lt;b&gt;The bottom line:&lt;/b&gt; Yehoram Gaon has been entered in the books as an &quot;open liability&quot;. Meanwhile, Arik Einstein and Shalom Hanoch are minding the store."><b>השורה התחתונה:</b> יהורם גאון נרשם בספרים כ"התחייבות פתוחה". בינתיים, אריק איינשטיין ושלום חנוך מחזיקים את הבסטה.</div>
-      <div class="verdict"><a href="#il-rock" data-en="To the Israeli rock chapter ←">לפרק על הרוק הישראלי ←</a></div>
+      <div class="verdict"><a href="#il-rock" data-en="To the Israeli rock chapter →">לפרק על הרוק הישראלי ←</a></div>
     </article>
   </div>
 </div></section>
@@ -668,7 +668,7 @@ nav.top .lang-btn:hover{background:var(--violet);color:#fff}
     <span class="hint" id="w-hint"></span>
   </div>
   <div class="wall" id="wallgrid"></div>
-  <div class="wall-legend" data-en="&lt;span&gt;&lt;i&gt;&lt;/i&gt;In the collection&lt;/span&gt;&lt;span&gt;Covers are loaded from the &lt;bdi&gt;Cover Art Archive&lt;/bdi&gt;. When no cover is found, a graphic design is shown instead.&lt;/span&gt;"><span><i></i>נמצא באוסף</span><span>העטיפות נטענות מ-<bdi>Cover Art Archive</bdi>. כשלא נמצאה עטיפה, מוצג במקומה עיצוב גרפי.</span></div>
+  <div class="wall-legend" data-en="&lt;span&gt;&lt;i&gt;&lt;/i&gt;In the collection&lt;/span&gt;&lt;span&gt;Covers are stored on the site itself. When no cover is found, a graphic design is shown instead.&lt;/span&gt;"><span><i></i>נמצא באוסף</span><span>העטיפות שמורות באתר עצמו. כשלא נמצאה עטיפה, מוצג במקומה עיצוב גרפי.</span></div>
 </div></section>
 
 <section class="band" id="wall-s"><div class="wrap">
@@ -1004,8 +1004,8 @@ const fhe=f=>EN?(f==='Hybrid'?'Hybrid SACD':f==='Ultra HD Blu-ray'?'4K Blu-ray':
   const NS=(EX.NEWS||[]).map(i=>SBYID[i]).filter(Boolean);
   const cards=[
     [sg(hc.song-hp.song),tx(`שירים מהרשימות נוספו לאוסף. עכשיו: ${hc.song} מתוך ${S.length}.`,`songs from the lists added to the collection. Now: ${hc.song} of ${S.length}.`)],
-    [sg(nItems),tx('פריטים חדשים באוסף.','new items in the collection.')],
-    [sg(hc.alb-hp.alb),tx(`אלבומים מרשימת האלבומים נוספו. עכשיו: ${hc.alb} מתוך ${L.length}.`,`albums from the album list added. Now: ${hc.alb} of ${L.length}.`)],
+    [sg(hc.items-hp.items),tx('פריטים חדשים באוסף.','new items in the collection.')],
+    [sg(hc.alb-hp.alb),hc.alb<hp.alb?tx(`תיקון נתונים: אלבום מהרשימות שסומן בטעות כבאוסף הוסר. עכשיו: ${hc.alb} מתוך ${L.length}.`,`Data fix: an album from the lists that was marked as owned by mistake was removed. Now: ${hc.alb} of ${L.length}.`):tx(`אלבומים מרשימת האלבומים נוספו. עכשיו: ${hc.alb} מתוך ${L.length}.`,`albums from the album list added. Now: ${hc.alb} of ${L.length}.`)],
     [Math.round(sp(hc))+'%',tx(`מהשירים ברשימות באוסף, לעומת ${Math.round(sp(hp))}% בעדכון הקודם.`,`of the songs on the lists are in the collection, compared with ${Math.round(sp(hp))}% in the previous update.`)]];
   $('#news-cards').innerHTML=cards.map(([k,p])=>`<div class="card"><b class="k"><bdi dir="ltr">${k}</bdi></b><p>${p}</p></div>`).join('');
   const la=x=>L.find(r=>norm(r[1])===norm(x.t)&&sameArtist(r[2],x.a))||L.find(r=>sameArtist(r[2],x.a)&&norm(r[1]).slice(0,18)===norm(x.t).slice(0,18))||L.find(r=>sameArtist(r[2],x.a)&&String(r[8]).includes('('+x.t+')'));
@@ -1027,6 +1027,7 @@ function show(html,h,silent){
   if(h&&!silent&&location.hash!==h){try{history.pushState({d:1},'',h);pushed++}catch(e){}}
   if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
   dlg.scrollTop=0;
+  try{$('#dlg-x').focus({preventScroll:true})}catch(e){}
 }
 const ROUTE=/^#(a|s|p|artist)\//;
 dlg.addEventListener('close',()=>{try{if(pushed>0){const n=pushed;pushed=0;history.go(-n)}else if(ROUTE.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
@@ -1063,7 +1064,7 @@ function openAlbum(r,silent){
   const key=r.length===4?{t:r[0],a:r[1],y:r[2],f:r[3]}:{t:r[1],a:r[2],y:r[3],f:r[8]};
   const songs=S.filter(s=>(norm(s[3])===norm(key.t)||norm(s[10])===norm(key.t))&&(norm(s[2]).includes(norm(key.a).slice(0,6))||norm(key.a).includes(norm(s[2]).slice(0,6))));
   const isList=r.length!==4;
-  show(cover(key.t,key.a+'|'+key.t)+`<div class="dlg-body"><h3 id="dlg-title">${esc(key.t)}</h3><div class="by">${AL(key.a)} · ${esc(key.y)}</div>
+  show(cover(key.t,key.a+'|'+key.t)+`<div class="dlg-body"><h3 id="dlg-title">${esc(key.t)}</h3><div class="by">${AL(key.a)}${key.y?' · '+esc(key.y):''}</div>
    ${isList?`<div class="facts"><div><b>${r[0]}</b><span>${tx('דירוג משולב','Combined rank')}</span></div><div><b>${dash(r[4])}</b><span>Rolling Stone</span></div><div><b>${dash(r[5])}</b><span>NME</span></div><div><b>${r[7]?'✓':'—'}</b><span>${r[7]?tx('באוסף','In collection'):tx('לא באוסף','Not in collection')}</span></div></div>`:''}
    ${key.f?`<p style="margin:0 0 14px"><span style="color:var(--muted)">${tx('פורמט באוסף:','Format in the collection:')}</span> <bdi>${esc(key.f)}</bdi></p>`:''}
    ${TRK[key.a+'|'+key.t]?tracksHTML(key.a+'|'+key.t):(songs.length?`<div style="color:var(--muted);font-size:.85rem">${tx('שירים מהאלבום ברשימת השירים','Songs from this album on the song list')}</div><ul>${songs.map(s=>`<li><bdi>${esc(s[1])}</bdi><span class="tag ${s[8]?(s[10]?'via':'own'):'no'}">${RK}${s[0]}</span></li>`).join('')}</ul>`:'')}
@@ -1178,7 +1179,7 @@ const LEG=EN?{a:'<span><i style="background:var(--own)"></i>In the collection</s
            p:'<span>אלבומים שנמצאים באוסף ואינם מופיעים באף אחת מהרשימות, ממוינים לפי שם האמן</span>'};
 let cur=[],lim=60;
 function render(){
-  const q=QN($('#q').value), m=(...x)=>!q||x.some(v=>QN(v).includes(q));
+  const q=QN($('#q').value), qw=q.split(' ').filter(Boolean), m=(...x)=>{if(!qw.length)return true;const hay=x.map(QN).join(' ');return qw.every(w=>hay.includes(w))};
   let h='',tot;
   if(tab==='a'){tot=L.length+P.length;
     cur=L.filter(r=>m(r[1],r[2],r[3],heA(r[2]))&&(filt==='all'||(filt==='own'&&r[7])||(filt==='miss'&&!r[7])||(filt==='both'&&r[4]&&r[5])));
@@ -1227,13 +1228,13 @@ if(location.hash==='#gaon')[300,1500].forEach(t=>setTimeout(()=>{const g=documen
   const own=IL.filter(x=>x.own).length, part=IL.filter(x=>!x.own&&x.p&&x.p.length).length;
   $('#il-n-own').textContent=own;
   $('#il-pct').textContent=own+part;
-  $('#il-of').textContent=tx(`${own} האלבומים עצמם על המדף, ועוד ${part} אמנים שכבר נמצאים באוסף באלבום אחר`,`${own} of the albums themselves are on the shelf, plus ${part} artists already in the collection on another album`);
+  $('#il-of').textContent=tx(`${own} האלבומים עצמם על המדף, ועוד ${part} אלבומים של אמנים שכבר נמצאים באוסף באלבום אחר`,`${own} of the albums themselves are on the shelf, plus ${part} albums by artists already in the collection on another album`);
   $('#il-stack').innerHTML=`<i style="width:${own*2}%;background:var(--gold)"></i><i style="width:${part*2}%;background:#16a34a"></i>`;
   $('#il-keys').innerHTML=`<span><i style="background:var(--gold)"></i>${tx('האלבום אצלי','I have the album')} · ${own}</span><span><i style="background:#16a34a"></i>${tx('האמן באוסף','Artist in the collection')} · ${part}</span><span><i style="background:#ebe5fb"></i>${tx('עוד לא','Not yet')} · ${50-own-part}</span>`;
   const dc={};IL.forEach(x=>{const d=Math.floor(x.y/10)*10;(dc[d]=dc[d]||{n:0,o:0}).n++;if(x.own)dc[d].o++});
   const mx=Math.max(...Object.values(dc).map(v=>v.n));
-  $('#il-dec').innerHTML=Object.keys(dc).sort().map(d=>bar(tx('שנות ה-'+(d<2000?String(d).slice(2):d),(d<2000?"The '"+String(d).slice(2)+'s':d+'s')),dc[d].n/mx*100,`${dc[d].o}/${dc[d].n}`,true)).join('');
-  const arts=IL.filter(x=>x.p&&x.p.length);
+  $('#il-dec').innerHTML=Object.keys(dc).sort().map(d=>bar(tx('שנות ה-'+(d<2000?String(d).slice(2):d),(d<2000?"The '"+String(d).slice(2)+'s':d+'s')),dc[d].o/dc[d].n*100,`${dc[d].o}/${dc[d].n}`,true)).join('');
+  const arts=IL.filter(x=>!x.own&&x.p&&x.p.length);
   $('#il-art').innerHTML='<div class="il-art">'+arts.map(x=>`<div><b>${ilNames(x)}</b><span>${x.p.map(s=>'<bdi>'+esc(s)+'</bdi>').join('<br>')}</span></div>`).join('')+'</div>';
   $('#il-hint').textContent=tx(`${own} מתוך 50 נמצאים באוסף`,`${own} of 50 are in the collection`);
   $('#ilwall').innerHTML=IL.map((x,i)=>{const a=art(x.t+x.a),cls=x.own?'':(x.p&&x.p.length?'part':'no');
@@ -1307,7 +1308,7 @@ if(location.hash==='#gaon')[300,1500].forEach(t=>setTimeout(()=>{const g=documen
 })();
 
 if(EN)document.getElementById('srch-btn').setAttribute('aria-label','Full search');
-document.getElementById('srch-btn').addEventListener('click',e=>{e.preventDefault();const lib=document.getElementById('library');lib.classList.remove('folded');lib.scrollIntoView({block:'start'});setTimeout(()=>{const q=document.getElementById('q');if(q)q.focus({preventScroll:true})},350)});
+document.getElementById('srch-btn').addEventListener('click',e=>{e.preventDefault();try{history.replaceState(null,'','#library')}catch(_){}const lib=document.getElementById('library');lib.classList.remove('folded');lib.scrollIntoView({block:'start'});setTimeout(()=>{const q=document.getElementById('q');if(q)q.focus({preventScroll:true})},350)});
 /* random album from the record */
 const OWNED=[...L.filter(r=>r[7]),...P];
 $('#deck').addEventListener('click',()=>{const d=$('#deck');d.classList.add('spin');setTimeout(()=>{d.classList.remove('spin');openAlbum(OWNED[Math.floor(Math.random()*OWNED.length)])},650)});
