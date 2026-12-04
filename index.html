@@ -51,7 +51,9 @@ bdi{unicode-bidi:isolate}
 
 /* nav */
 nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(15,14,36,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav.top .wrap{display:flex;align-items:center;gap:22px;padding-block:12px;overflow-x:auto;scrollbar-width:none}
+nav.top .wrap{display:flex;align-items:center;gap:22px;padding-block:12px}
+nav.top .nav-links{display:flex;align-items:center;gap:inherit;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.top .nav-links::-webkit-scrollbar{display:none}
 nav.top .brand{font-family:var(--f-display);font-weight:900;color:var(--gold);font-size:1.15rem;white-space:nowrap;text-decoration:none}
 nav.top a.l{color:var(--muted);text-decoration:none;font-size:.92rem;white-space:nowrap}
 nav.top a.l:hover{color:var(--paper)}
@@ -526,9 +528,12 @@ html[dir=ltr] .aside{border-right:0;border-left:3px solid var(--gold);padding-ri
 html[dir=ltr] tr.is-own td:first-child{box-shadow:inset 4px 0 0 var(--own)}
 html[dir=ltr] tr.is-via td:first-child{box-shadow:inset 4px 0 0 var(--via)}
 html[dir=ltr] tr.is-both td:first-child{box-shadow:inset 4px 0 0 var(--both)}
-nav.top .nav-end{position:sticky;inset-inline-end:-18px;margin-inline-start:auto;margin-inline-end:-18px;padding-inline-end:18px;flex:none;display:flex;gap:8px;align-items:center;background:#fff;padding-inline-start:10px}
-@media (max-width:1180px){nav.top .nav-end{box-shadow:18px 0 16px -2px #fff}}
-@media (min-width:821px){nav.top .wrap{gap:18px}}
+nav.top .nav-end{flex:none;}
+.qa-h{font-family:var(--f-display);font-weight:900;font-size:clamp(1.5rem,3vw,2rem);color:var(--paper);margin:34px 0 0;scroll-margin-top:70px}
+.qa-h+.hh-wrap{margin-top:14px}
+nav.top .nav-end{display:flex;gap:8px;align-items:center}
+@media (max-width:1180px){nav.top .nav-links{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px);mask-image:linear-gradient(to right,transparent 0,#000 26px)}html[dir=ltr] nav.top .nav-links{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px);mask-image:linear-gradient(to left,transparent 0,#000 26px)}}
+@media (min-width:821px){nav.top .wrap{gap:13px}nav.top a.l{font-size:.88rem}}
 nav.top .srch-btn{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700;color:#fff;background:var(--violet);border-radius:999px;padding:6px 14px;text-decoration:none;white-space:nowrap}
 nav.top .srch-btn:hover{filter:brightness(1.1)}
 @media (max-width:520px){nav.top .srch-btn span{display:none}nav.top .srch-btn{padding:7px 10px}}
@@ -554,19 +559,20 @@ nav.top .lang-btn:hover{background:var(--violet);color:#fff}
 
 
 
-<nav class="top"><div class="wrap">
+<nav class="top"><div class="wrap"><div class="nav-links">
   <a class="brand" href="#about" data-en="Doron&#x27;s Collection">האוסף של דורון</a>
   <a class="l" href="#about" data-en="About">על האוסף</a>
-  <a class="l" href="#wall" data-en="Top 100 Albums">מאה הגדולים</a>
-  <a class="l" href="#wall-s" data-en="Top 100 Songs">מאה השירים</a>
+  <a class="l" href="#qa" data-en="Q&amp;A">שאלות מהקהל</a>
+  <a class="l" href="#wall" data-en="Top Albums">מאה הגדולים</a>
+  <a class="l" href="#wall-s" data-en="Top Songs">מאה השירים</a>
   <a class="l" href="#playlist" data-en="Playlist">פלייליסט</a>
   <a class="l" href="#side-a" data-en="Albums">אלבומים</a>
   <a class="l" href="#side-b" data-en="Songs">שירים</a>
   <a class="l" href="#news" data-en="What&#x27;s New">מה חדש</a>
   <a class="l" href="#il-rock" data-en="Israeli Rock">רוק ישראלי</a>
   <a class="l" href="#shelf" data-en="Off the Lists">מחוץ לרשימות</a>
-  <a class="l" href="#join" data-en="Email Updates">עדכונים במייל</a>
-  <div class="nav-end"><a class="srch-btn" id="srch-btn" href="#library" aria-label="החיפוש המלא" data-en-aria="Full search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-en="Full search">חיפוש מלא</span></a><button type="button" class="lang-btn" id="lang-btn"></button></div>
+  <a class="l" href="#join" data-en="Updates">עדכונים במייל</a>
+  </div><div class="nav-end"><a class="srch-btn" id="srch-btn" href="#library" aria-label="החיפוש המלא" data-en-aria="Full search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-en="Full search">חיפוש מלא</span></a><button type="button" class="lang-btn" id="lang-btn"></button></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -629,6 +635,7 @@ nav.top .lang-btn:hover{background:var(--violet);color:#fff}
       <div class="sign" data-en="— Doron">— דורון</div>
     </article>
   </div>
+  <h3 class="qa-h" id="qa" data-en="Questions from the audience">שאלות מהקהל</h3>
   <div class="about-grid hh-wrap">
     <article class="hh">
       <div>
