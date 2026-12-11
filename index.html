@@ -567,7 +567,9 @@ nav.top .lang-btn:hover{background:var(--violet);color:#fff}
 .luna-svg .hit.on{fill:rgba(255,209,102,.28);stroke:#ffd166;stroke-width:5}
 .luna-svg .hit.est{stroke:rgba(255,240,220,.35);stroke-width:2;stroke-dasharray:8 7}
 .luna-svg .hit.est.on{stroke:#ffd166;stroke-width:5;stroke-dasharray:none}
-.luna-svg .cl{font:700 15px Oswald,'Arial Narrow',sans-serif;fill:#4a2e14;text-anchor:middle;pointer-events:none}
+.luna-svg .cbadge circle{fill:#ffd166;stroke:#4a2e14;stroke-width:3}
+.luna-svg .cbadge.est circle{fill:#fff3d1;stroke-dasharray:6 4}
+.luna-svg .cbadge text{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;font-size:28px;fill:#2a1a0e;text-anchor:middle}
 .spn{transform-box:fill-box;transform-origin:center bottom}
 #wh-wall .sleeve .loc{position:absolute;top:5%;inset-inline-start:6%;z-index:2;background:rgba(20,12,40,.8);color:#fff;font-family:var(--f-sleeve);font-size:clamp(.55rem,.9vw,.75rem);padding:1px 6px;border-radius:4px;direction:ltr}
 #wh-wall .sleeve .loc.o{background:#b45309}
@@ -1451,7 +1453,8 @@ if(location.hash==='#gaon')[300,1500].forEach(t=>setTimeout(()=>{const g=documen
       s+=`<polygon points="${arcPts(yu,0,PI,48).join(' ')} ${arcPts(yu+T[lv],PI,0,48).join(' ')}" fill="url(#${id}oak)"/>`;
       for(let c=0;c<5;c++){const C=CELLS[lv*5+c],t0=c*PI/5,t1=t0+PI/5,tm=(t0+t1)/2;
         s+=`<polygon class="hit${EXACT.has(C)?'':' est'}${hot===C?' on':''}" data-c="${C}" points="${arcPts(top,t0,t1,10).join(' ')} ${arcPts(yf,t1,t0,10).join(' ')}"><title>${tx('תא','Cell')} ${C}</title></polygon>`;
-        lab+=`<text x="${f1(X(tm))}" y="${f1(ARC(yf,tm)+T[lv+1]-4)}" class="cl">${C}${EXACT.has(C)?'':'~'}</text>`}
+        const lx=f1(X(tm)),ly=f1(ARC(top,tm)+34);
+        lab+=`<g class="cbadge${EXACT.has(C)?'':' est'}" pointer-events="none"><circle cx="${lx}" cy="${ly}" r="24"/><text x="${lx}" y="${f1(ly+9)}">${C}</text></g>`}
     });
     s+=`<polygon points="${arcPts(yb,0,PI,48).join(' ')} ${arcPts(yb+T[2],PI,0,48).join(' ')}" fill="url(#${id}oak)"/>`+lab;
     return s+'</svg>';
@@ -1537,7 +1540,8 @@ if(location.hash==='#gaon')[300,1500].forEach(t=>setTimeout(()=>{const g=documen
     const sr=st.getBoundingClientRect(),scr=sc.getBoundingClientRect(),r=sp.getBoundingClientRect();
     const SW=sr.width,SH=sr.height;
     const z=L?Math.max(1.3,Math.min(2.2,SH*.32/r.height)):1.8,ox=r.left+r.width/2-scr.left,oy=r.top+r.height/2-scr.top;
-    const zx=SW/2-(scr.left-sr.left+ox),zy=SH*.62-(scr.top-sr.top+oy);
+    let zx=SW/2-(scr.left-sr.left+ox);const zy=SH*.62-(scr.top-sr.top+oy);
+    {const b0=scr.left-sr.left+ox,lo=SW-b0-z*(scr.width-ox),hi=-b0+z*ox;if(lo<=hi)zx=Math.min(hi,Math.max(lo,zx))}
     sc.style.transformOrigin=`${ox}px ${oy}px`;
     const P=(px,py)=>[scr.left-sr.left+ox+zx+z*(px-scr.left-ox),scr.top-sr.top+oy+zy+z*(py-scr.top-oy)];
     const [x0,y0]=P(r.left,r.top),w0=r.width*z,h0=r.height*z;
