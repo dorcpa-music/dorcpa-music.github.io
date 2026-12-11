@@ -556,46 +556,54 @@ nav.top .lang-btn:hover{background:var(--violet);color:#fff}
 .hero .ed-note,.hero .hero-more{color:rgba(255,255,255,.8)}.hero .hero-more b{color:#fff}.hero .ed-note bdi{color:#fff}
 
 /* ---------- where is the record ---------- */
-#where .wh-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
-.cab{background:linear-gradient(180deg,#c99a63,#b07f4a);border-radius:18px 18px 8px 8px;padding:12px 12px 16px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 14px 30px rgba(60,30,10,.25);position:relative}
-.cab .shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.cab .shelf+.shelf{margin-top:10px;padding-top:10px;border-top:6px solid #8a5f33}
-.cab .cell{position:relative;height:92px;border:0;padding:0;font:inherit;cursor:pointer;background:linear-gradient(180deg,#3b2414,#5a3a22);border-radius:6px;overflow:hidden;box-shadow:inset 0 6px 12px rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;gap:1px;padding:0 6px 4px}
-.cab .cell i{display:block;width:4px;border-radius:1px 1px 0 0;flex:0 0 auto}
-.cab .cell b{position:absolute;top:4px;inset-inline-start:7px;font-family:var(--f-sleeve);font-size:1.05rem;color:#ffd9a8;text-shadow:0 1px 2px #000;z-index:2}
-.cab .cell small{position:absolute;top:7px;inset-inline-end:7px;font-size:.68rem;color:#f5dcc0;z-index:2}
-.cab .cell .lip{position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(180deg,#a87745,#8a5f33);z-index:1}
-.cab .cell.est{outline:1px dashed rgba(255,230,200,.35);outline-offset:-3px}
-.cab .cell[aria-pressed="true"],.cab .cell.hot{box-shadow:inset 0 6px 12px rgba(0,0,0,.55),0 0 0 3px var(--sun),0 0 22px var(--sun)}
-.cab-cap{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:8px}
-.crate{position:relative;background:repeating-linear-gradient(90deg,#d8b98c 0 46px,#cfae80 46px 48px);border-radius:8px;padding:14px 14px 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 14px 30px rgba(60,30,10,.22);min-height:100%;display:flex;flex-direction:column;border:0;font:inherit;cursor:pointer;width:100%;text-align:inherit}
-.crate .cr-in{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:1px;background:linear-gradient(180deg,#3b2414,#5a3a22);border-radius:6px 6px 0 0;padding:10px 8px 0;min-height:104px;overflow:hidden;position:relative}
-.crate .cr-in i{display:block;width:3px;flex:0 0 auto;border-radius:1px 1px 0 0}
-.crate .cr-front{background:linear-gradient(180deg,#e2c497,#c9a474);border-radius:0 0 8px 8px;margin:0 -14px;padding:10px 14px;text-align:center;font-family:var(--f-sleeve);letter-spacing:.12em;color:#5a3a22;font-size:1rem;position:relative;z-index:1}
-.crate .cr-front small{display:block;font-family:var(--f-body);letter-spacing:0;font-size:.72rem;color:#7a5532}
-.crate[aria-pressed="true"],.crate.hot{box-shadow:0 0 0 3px var(--sun),0 0 22px var(--sun)}
-#wh-wall .sleeve .loc{position:absolute;top:5%;inset-inline-start:6%;z-index:2;background:rgba(20,12,40,.78);color:#fff;font-family:var(--f-sleeve);font-size:clamp(.55rem,.9vw,.75rem);padding:1px 6px;border-radius:4px;direction:ltr}
+#where .wh-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-bottom:18px;align-items:end}
+.wh-fig{margin:0;background:linear-gradient(180deg,#f3eee6,#e6ddcf);border-radius:16px;padding:14px 14px 10px;box-shadow:inset 0 -20px 30px rgba(120,90,50,.12)}
+.wh-fig svg{display:block;width:100%;height:auto}
+.wh-fig figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;text-align:center}
+.wh-cr{cursor:pointer;border:0;outline:0}
+.wh-cr.on,.wh-cr:focus-visible{box-shadow:0 0 0 3px var(--sun),0 0 24px rgba(255,209,102,.8)}
+.luna-svg .hit{fill:transparent;cursor:pointer;transition:fill .2s}
+.luna-svg .hit:hover{fill:rgba(255,209,102,.18)}
+.luna-svg .hit.on{fill:rgba(255,209,102,.28);stroke:#ffd166;stroke-width:5}
+.luna-svg .hit.est{stroke:rgba(255,240,220,.35);stroke-width:2;stroke-dasharray:8 7}
+.luna-svg .hit.est.on{stroke:#ffd166;stroke-width:5;stroke-dasharray:none}
+.luna-svg .cl{font:700 15px Oswald,'Arial Narrow',sans-serif;fill:#4a2e14;text-anchor:middle;pointer-events:none}
+.spn{transform-box:fill-box;transform-origin:center bottom}
+#wh-wall .sleeve .loc{position:absolute;top:5%;inset-inline-start:6%;z-index:2;background:rgba(20,12,40,.8);color:#fff;font-family:var(--f-sleeve);font-size:clamp(.55rem,.9vw,.75rem);padding:1px 6px;border-radius:4px;direction:ltr}
 #wh-wall .sleeve .loc.o{background:#b45309}
-#wh-wall .sleeve .loc.e{background:rgba(20,12,40,.55);border:1px dashed rgba(255,255,255,.6)}
+#wh-wall .sleeve .loc.e{background:rgba(20,12,40,.6);border:1px dashed rgba(255,255,255,.7)}
 .wh-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 .wh-tools input{font:inherit;padding:8px 14px;border-radius:999px;border:1px solid var(--line);min-width:220px;flex:1;max-width:340px;background:#fff;color:var(--paper)}
 .wh-note{color:var(--muted);font-size:.85rem;margin:12px 0 0}
-#wh-dlg{border:0;padding:0;border-radius:18px;width:min(760px,96vw);max-height:94vh;overflow:auto;background:#1b1233;color:#fff}
-#wh-dlg::backdrop{background:rgba(10,6,25,.78)}
+#wh-dlg{border:0;padding:0;border-radius:20px;width:min(820px,96vw);max-height:96vh;overflow:auto;background:radial-gradient(120% 90% at 50% 0%,#3a2470 0%,#1b1233 60%,#120b24 100%);color:#fff}
+#wh-dlg::backdrop{background:rgba(10,6,25,.8);backdrop-filter:blur(3px)}
 #wh-dlg .x{color:#fff;z-index:20}
-.wh-stage{position:relative;padding:300px 22px 20px;overflow:hidden}
-.wh-stage .cab .cell{height:70px}
-.wh-stage .crate .cr-in{height:96px;min-height:0}
-.wh-sl{position:absolute;z-index:5;border-radius:3px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.55);background:var(--c1,#444)}
+.wh-stage{position:relative;overflow:hidden;aspect-ratio:1000/860;border-radius:20px 20px 0 0}
+.wh-stage.cr{aspect-ratio:1000/860}
+.wh-sc{position:absolute;inset:14% 10% 0;will-change:transform}
+.wh-stage.cr .wh-sc{inset:12% 24% 0}
+.wh-sc svg{width:100%;height:auto;display:block}
+.wh-sl{position:absolute;left:0;top:0;z-index:5;border-radius:3px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.6);background:var(--c1,#444);transform-origin:0 0;opacity:0;will-change:transform}
 .wh-sl .art{position:absolute;inset:0}
 .wh-sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.wh-hand{position:absolute;z-index:6;width:90px;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
-.wh-info{padding:0 24px 24px;opacity:0;transition:opacity .4s}
-.wh-info.on{opacity:1}
+.wh-sl .edge{position:absolute;inset:0;z-index:2}
+.wh-disc{position:absolute;z-index:4;border-radius:50%;opacity:0;background:repeating-radial-gradient(circle at 50% 50%,#0d0d0d 0 1.2px,#1d1d1d 1.2px 3px);box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.wh-disc .spin{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 10%,rgba(255,255,255,.16) 14%,transparent 20% 60%,rgba(255,255,255,.12) 64%,transparent 70%)}
+.wh-disc .spin.go{animation:whspin 1.8s linear infinite}
+.wh-disc .lbl{position:absolute;inset:33%;border-radius:50%;overflow:hidden;background:#ffd166;box-shadow:0 0 0 3px #111}
+.wh-disc .lbl img{width:100%;height:100%;object-fit:cover}
+.wh-disc .lbl::after{content:"";position:absolute;left:50%;top:50%;width:9%;height:9%;margin:-4.5% 0 0 -4.5%;border-radius:50%;background:#111}
+@keyframes whspin{to{transform:rotate(360deg)}}
+.wh-hand{position:absolute;left:0;top:0;z-index:6;pointer-events:none;transform-origin:0 0;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5));opacity:0}
+.wh-stamp{position:absolute;z-index:7;background:var(--sun);color:#1b1233;font-family:var(--f-sleeve);font-size:clamp(1.6rem,4.5vw,2.6rem);line-height:1;padding:.18em .42em;border-radius:12px;transform:scale(0) rotate(-14deg);box-shadow:0 10px 24px rgba(0,0,0,.45);direction:ltr;white-space:nowrap}
+.wh-stamp small{font-size:.6em}
+.wh-stamp.on{animation:whstamp .55s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes whstamp{0%{transform:scale(0) rotate(-30deg)}100%{transform:scale(1) rotate(-8deg)}}
+.wh-info{padding:4px 24px 24px;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.wh-info.on{opacity:1;transform:none}
 .wh-info h3{font-family:var(--f-display);font-weight:900;font-size:1.5rem;margin:0 0 2px}
 .wh-info .who{color:#cbbcf5;margin:0 0 14px}
-.wh-loc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.45);border-radius:12px;padding:12px 16px}
-.wh-loc .big{font-family:var(--f-sleeve);font-size:2.4rem;line-height:1;color:var(--sun);min-width:2.2ch;text-align:center}
+.wh-loc{background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.45);border-radius:12px;padding:12px 16px}
 .wh-loc .tx b{display:block;font-size:1.05rem}
 .wh-loc .tx span{color:#ddd3f7;font-size:.9rem}
 .wh-tag{display:inline-block;font-size:.75rem;border-radius:999px;padding:2px 10px;margin-top:10px;background:#16a34a;color:#fff}
@@ -605,11 +613,9 @@ nav.top .lang-btn:hover{background:var(--violet);color:#fff}
 .wh-btns button.pri{background:var(--sun);border-color:var(--sun);color:#1b1233;font-weight:700}
 @media (max-width:700px){
   #where .wh-top{grid-template-columns:1fr}
-  .cab .cell{height:70px}
-  .wh-stage{padding:240px 10px 14px}
-  .wh-stage .cab .cell{height:54px}
-  
-  .wh-loc .big{font-size:1.9rem}
+  .wh-stage{aspect-ratio:1000/1000}
+  .wh-sc{inset:18% 2% 0}
+  .wh-stage.cr .wh-sc{inset:16% 12% 0}
 }
 </style>
 </head>
@@ -873,7 +879,7 @@ nav.top .lang-btn:hover{background:var(--violet);color:#fff}
   <div class="wh-top" id="wh-map"></div>
   <div class="wh-tools"><div class="wall-tools" id="wh-chips" style="margin:0"></div><input id="wh-q" type="search" placeholder="חיפוש אמן או אלבום" aria-label="חיפוש תקליט"><span class="wh-note" id="wh-count" style="margin:0"></span></div>
   <div class="wall" id="wh-wall"></div>
-  <p class="wh-note" data-en="Purple tag = cell in the Luna cabinet and the record&#x27;s place in it · orange = the Oasis crate · dashed frame = estimated location. Click a cell or the crate to show only its records.">תג סגול = התא בארון Luna והמקום של התקליט בתוכו · כתום = ארגז Oasis · מסגרת מקווקוות = מיקום משוער. לחיצה על תא או על הארגז מציגה רק את התקליטים שבו.</p>
+  <p class="wh-note" data-en="Purple tag = cell in the Luna cabinet and the record&#x27;s place in it · orange with ★ = the lists crate · dashed frame = estimated location. Click a cell or the crate to show only its records.">תג סגול = התא בארון Luna והמקום של התקליט בתוכו · כתום עם ★ = ארגז הרשימות · מסגרת מקווקוות = מיקום משוער. לחיצה על תא או על הארגז מציגה רק את התקליטים שבו.</p>
 </div></section>
 
 <section class="band" id="library"><div class="wrap">
@@ -1400,103 +1406,173 @@ if(location.hash==='#gaon')[300,1500].forEach(t=>setTimeout(()=>{const g=documen
 })();
 
 
-/* ---------- where is the record (Luna cabinet + Oasis crate) ---------- */
+/* ---------- where is the record (Luna cabinet + the lists crate) ---------- */
 (function(){
   const sec=document.getElementById('where');if(!sec)return;
   const VW={"L":[["ABBA","Ring Ring","1973",1,"A",1,"ABBA|Ring Ring"],["ABBA","Waterloo","1974",1,"A",1,"ABBA|Waterloo"],["ABBA","Arrival","1976",1,"A",1,"ABBA|Arrival"],["ABBA","The Album","1977",1,"A",1,"ABBA|The Album"],["ABBA","Voulez-Vous","1979",1,"A",1,"ABBA|Voulez-Vous"],["ABBA","Super Trouper","1980",1,"A",1,"ABBA|Super Trouper"],["ABBA","The Visitors","1981",1,"A",1,"ABBA|The Visitors"],["ABBA","Voyage","2021",1,"A",1,"ABBA|Voyage"],["Adele","30","2021",2,"A",1,"Adele|30"],["Architects","For Those That Wish To Exist At Abbey Road","2022",2,"A",1,"Architects|For Those That Wish To Exist At Abbey Road"],["Arctic Monkeys","The Car","2022",1,"A",1,"Arctic Monkeys|The Car"],["Richard Ashcroft","Live Vol 1","2026",2,"A",1,"Richard Ashcroft|Live Vol 1"],["The Beatles","Beatles '65","1964",1,"A",1,"The Beatles|Beatles '65"],["The Beatles","A Collection Of Beatles Oldies","1966",1,"A",1,"The Beatles|A Collection Of Beatles Oldies"],["The Beatles","1","1995",2,"B",1,"The Beatles|1"],["Bon Jovi","Slippery When Wet","1986",1,"B",1,"Bon Jovi|Slippery When Wet"],["David Bowie","Legacy","2016",2,"B",1,"David Bowie|Legacy"],["Chamber","Cost Of Sacrifice","2020",1,"B",1,"Chamber|Cost Of Sacrifice"],["Eric Clapton","The Lady In The Balcony: Lockdown Sessions","2021",2,"B",1,"Eric Clapton|The Lady In The Balcony: Lockdown Sessions"],["Richard Clayderman","Romantic Moods","",1,"B",1,"Richard Clayderman|Romantic Moods"],["Coldplay","Mylo Xyloto","2011",1,"B",1,"Coldplay|Mylo Xyloto"],["Coldplay","A Head Full Of Dreams","2015",2,"B",1,"Coldplay|A Head Full Of Dreams"],["Coldplay","Music Of The Spheres","2021",1,"B",1,"Coldplay|Music Of The Spheres"],["Coldplay","Moon Music","2024",1,"B",1,"Coldplay|Moon Music"],["Converge","Axe To Fall","2009",1,"B",1,"Converge|Axe To Fall"],["The Cranberries","MTV Unplugged","1995",1,"B",1,"The Cranberries|MTV Unplugged"],["The Cranberries","Dreams: The Collection","2012",1,"B",1,"The Cranberries|Dreams: The Collection"],["Currents","All That Follows","2025",1,"B",1,"Currents|All That Follows"],["Death","The Sound Of Perseverance","1998",5,"B",1,"Death|The Sound Of Perseverance"],["Deftones","Private Music","2025",1,"B",1,"Deftones|Private Music"],["Depeche Mode","101","1989",2,"B",1,"Depeche Mode|101"],["Depeche Mode","The Best Of (Volume 1)","2006",3,"B",1,"Depeche Mode|The Best Of (Volume 1)"],["Depeche Mode","Memento Mori: Mexico City","2025",4,"B",1,"Depeche Mode|Memento Mori: Mexico City"],["Dire Straits; Mark Knopfler","Private Investigations (The Best Of)","2005",2,"C",0,"Dire Straits; Mark Knopfler|Private Investigations (The Best Of)"],["The Doors","Waiting For The Sun","1968",1,"C",0,"The Doors|Waiting For The Sun"],["Electric Light Orchestra","Eldorado - A Symphony By The Electric Light Orchestra","1974",1,"C",0,"Electric Light Orchestra|Eldorado - A Symphony By The Electric Light Orchestra"],["Emerson, Lake & Palmer","Emerson, Lake & Palmer","1970",1,"C",0,"Emerson, Lake & Palmer|Emerson, Lake & Palmer"],["Every Time I Die","Radical","2021",2,"C",0,"Every Time I Die|Radical"],["Foo Fighters","The Essential","2022",2,"C",0,"Foo Fighters|The Essential"],["Liam Gallagher","MTV Unplugged","2020",1,"C",0,"Liam Gallagher|MTV Unplugged"],["Liam Gallagher","Knebworth 22","2023",2,"C",0,"Liam Gallagher|Knebworth 22"],["Yehoram Gaon","Kazablan = קזבלן","1967",1,"C",0,"Yehoram Gaon|Kazablan"],["Shalom Hanoch","שבלול","1970",1,"C",0,"Shalom Hanoch|שבלול"],["Shalom Hanoch","A Man Within Himself = אדם בתוך עצמו","2015",1,"C",0,"Shalom Hanoch|A Man Within Himself = אדם בתוך עצמו"],["Michael Jackson","Thriller","1982",1,"C",0,"Michael Jackson|Thriller"],["Elton John","Live In Australia (With The Melbourne Symphony Orchestra)","1987",2,"D",0,"Elton John|Live In Australia (With The Melbourne Symphony Orchestra)"],["Elton John","Diamonds","2017",2,"D",0,"Elton John|Diamonds"],["The Killers","Direct Hits","2013",2,"D",0,"The Killers|Direct Hits"],["Carole King; James Taylor","Live At The Troubadour","2010",2,"D",0,"Carole King; James Taylor|Live At The Troubadour"],["Led Zeppelin","Untitled","1971",1,"D",0,"Led Zeppelin|Led Zeppelin IV"],["Linkin Park","Meteora","2003",1,"D",0,"Linkin Park|Meteora"],["Madness","Full House (The Very Best Of Madness)","2017",1,"D",0,"Madness|Full House (The Very Best Of Madness)"],["Manic Street Preachers","The Holy Bible Live","2026",3,"D",0,"Manic Street Preachers|The Holy Bible Live"],["Megadeth","Rust In Peace","1990",1,"D",0,"Megadeth|Rust In Peace"],["Moodring","Death Fetish","2026",1,"D",0,"Moodring|Death Fetish"],["Muse","Black Holes And Revelations","2006",1,"D",0,"Muse|Black Holes And Revelations"],["Sinéad O'Connor","The Lion And The Cobra","1987",1,"E",0,"Sinéad O'Connor|The Lion And The Cobra"],["Oasis","The Masterplan","1998",2,"E",0,"Oasis|The Masterplan"],["Oasis","Familiar To Millions","2000",3,"E",0,"Oasis|Familiar To Millions"],["Oasis","Standing On The Shoulder Of Giants","2000",1,"E",0,"Oasis|Standing On The Shoulder Of Giants"],["Oasis","Heathen Chemistry","2002",2,"E",0,"Oasis|Heathen Chemistry"],["Oasis","Don't Believe The Truth","2005",1,"E",0,"Oasis|Don't Believe The Truth"],["Oasis","Dig Out Your Soul","2008",2,"E",0,"Oasis|Dig Out Your Soul"],["Oasis","Time Flies... 1994-2009","2010",4,"E",0,"Oasis|Time Flies... 1994-2009"],["Oasis","Knebworth 1996","2021",3,"E",0,"Oasis|Knebworth 1996"],["Opeth","Blackwater Park","2001",2,"F",0,"Opeth|Blackwater Park"],["Opeth","Watershed","2008",2,"F",0,"Opeth|Watershed"],["Pearl Jam","MTV Unplugged","1992",1,"F",0,"Pearl Jam|MTV Unplugged"],["Pink Floyd","A Foot In The Door (The Best Of Pink Floyd)","2011",2,"F",0,"Pink Floyd|A Foot In The Door (The Best Of Pink Floyd)"],["The Police","Outlandos D'Amour","1978",1,"F",0,"The Police|Outlandos D'Amour"],["The Police","Reggatta De Blanc","1979",1,"F",0,"The Police|Reggatta De Blanc"],["The Police","Zenyatta Mondatta","1980",1,"F",0,"The Police|Zenyatta Mondatta"],["The Police","Ghost In The Machine","1981",1,"F",0,"The Police|Ghost In The Machine"],["The Police","Flexible Strategies","2018",1,"F",0,"The Police|Flexible Strategies"],["Primal Scream","Maximum Rock 'N' Roll (The Singles Volume 1)","2025",2,"F",0,"Primal Scream|Maximum Rock 'N' Roll (The Singles Volume 1)"],["Queen","Queen","1973",1,"G",0,"Queen|Queen"],["Queen","Queen II","1974",1,"G",0,"Queen|Queen II"],["Queen","Sheer Heart Attack","1974",1,"G",0,"Queen|Sheer Heart Attack"],["Queen","A Day At The Races","1976",1,"G",0,"Queen|A Day At The Races"],["Queen","News Of The World","1977",1,"G",0,"Queen|News Of The World"],["Queen","Jazz","1978",1,"G",0,"Queen|Jazz"],["Queen","Live Killers","1979",2,"G",0,"Queen|Live Killers"],["Queen","Flash Gordon (Original Soundtrack Music)","1980",1,"G",0,"Queen|Flash Gordon (Original Soundtrack Music)"],["Queen","The Game","1980",1,"G",0,"Queen|The Game"],["Queen","Greatest Hits (from The Platinum Collection)","1981",2,"G",0,"Queen|Greatest Hits (from The Platinum Collection)"],["Queen","Hot Space","1982",1,"G",0,"Queen|Hot Space"],["Queen","The Works","1984",1,"G",0,"Queen|The Works"],["Queen","A Kind Of Magic","1986",1,"G",0,"Queen|A Kind Of Magic"],["Queen","The Miracle","1989",1,"G",0,"Queen|The Miracle"],["Queen","Greatest Hits II (from The Platinum Collection)","1991",2,"G",0,"Queen|Greatest Hits II (from The Platinum Collection)"],["Queen","Innuendo","1991",2,"G",0,"Queen|Innuendo"],["Queen","Made In Heaven","1995",2,"G",0,"Queen|Made In Heaven"],["Queen","Greatest Hits III (from The Platinum Collection)","1999",2,"G",0,"Queen|Greatest Hits III (from The Platinum Collection)"],["Queen","Bohemian Rhapsody (The Original Soundtrack)","2018",2,"G",0,"Queen|Bohemian Rhapsody (The Original Soundtrack)"],["Queen","Killer Queens (Estadio José Amalfitani 1981)","2019",1,"G",0,"Queen|Killer Queens (Estadio José Amalfitani 1981)"],["Radiohead","Pablo Honey","1993",1,"H",0,"Radiohead|Pablo Honey"],["Spiritbox","Tsunami Sea","2025",1,"H",0,"Spiritbox|Tsunami Sea"],["Spiritworld","Helldorado","2025",1,"H",0,"Spiritworld|Helldorado"],["Bruce Springsteen","Best Of","1991",2,"H",0,"Bruce Springsteen|Best Of"],["Sting","My Songs","2019",2,"H",0,"Sting|My Songs"],["Sting","Duets","2021",2,"H",0,"Sting|Duets"],["Sting","3.0 Live","2025",1,"H",0,"Sting|3.0 Live"],["The Stone Roses","The Very Best Of The Stone Roses","2002",2,"H",0,"The Stone Roses|The Very Best Of The Stone Roses"],["Suede","Coming Up At The BBC","2026",1,"H",0,"Suede|Coming Up At The BBC"],["Supertramp","Breakfast In America","1979",1,"H",0,"Supertramp|Breakfast In America"],["Tato","עניין של זמן","",1,"I",0,"Tato|עניין של זמן"],["Tears for Fears","The Hurting","1983",1,"I",0,"Tears for Fears|The Hurting"],["Tears for Fears","Songs For A Nervous Planet","2024",2,"I",0,"Tears for Fears|Songs For A Nervous Planet"],["Technotronic","Pump Up The Jam","1989",1,"I",0,"Technotronic|Pump Up The Jam"],["Twenty One Pilots","Blurryface","2015",2,"I",0,"Twenty One Pilots|Blurryface"],["U2","3-D Dance Mixes","1989",1,"I",0,"U2|3-D Dance Mixes"],["U2","Achtung Baby","1991",1,"I",0,"U2|Achtung Baby"],["U2","All That You Can't Leave Behind","2000",2,"I",0,"U2|All That You Can't Leave Behind"],["U2","U218 Singles","2006",2,"I",0,"U2|U218 Singles"],["U2","Songs Of Surrender","2023",2,"I",0,"U2|Songs Of Surrender"],["Various","הכבש השישה עשר","1978",1,"J",0,"Yonathan Geffen; Yoni Rechter; Yehudit Ravitz; David Broza; Gidi Gov|הכבש השישה עשר"],["Various","Grease (The Original Soundtrack From The Motion Picture)","1978",1,"J",0,"Various|Grease (The Original Soundtrack From The Motion Picture)"],["Various","Best Audiophile Voices II","2010",1,"J",0,"Various|Best Audiophile Voices II"],["Various","The Art Of McCartney","2014",3,"J",0,"Various|The Art Of McCartney"],["Various","modi מודי הופעות חיות מליגת האלופות","2024",1,"J",0,"Various|modi מודי הופעות חיות מליגת האלופות"],["Various","Help(2)","2026",3,"J",0,"Various|Help(2)"],["Various","Stop Making Sense (Tribute Album)","",1,"J",0,"Various Artists|Stop Making Sense (Tribute Album)"],["Various","Supermix 7","",1,"J",0,"Various|Supermix 7"],["Various","Viva Ritmo Latino","",1,"J",0,"Various|Viva Ritmo Latino"]],"O":[["The Beatles","Revolver","1966",1,"The Beatles|Revolver"],["Nirvana","Nevermind","1991",2,"Nirvana|Nevermind"],["Marvin Gaye","What's Going On","1971",3,"Marvin Gaye|What's Going On"],["The Beach Boys","Pet Sounds","1966",4,"The Beach Boys|Pet Sounds"],["The Velvet Underground & Nico","The Velvet Underground & Nico","1967",5,"The Velvet Underground & Nico|The Velvet Underground & Nico"],["The Rolling Stones","Exile on Main St.","1972",7,"The Rolling Stones|Exile on Main St."],["The Beatles","Abbey Road","1969",11,"The Beatles|Abbey Road"],["Bob Dylan","Blood on the Tracks","1975",12,"Bob Dylan|Blood on the Tracks"],["The Clash","London Calling","1979",14,"The Clash|London Calling"],["Fleetwood Mac","Rumours","1977",15,"Fleetwood Mac|Rumours"],["Radiohead","OK Computer","1997",17,"Radiohead|OK Computer"],["The Beatles","Rubber Soul","1965",21,"The Beatles|Rubber Soul"],["David Bowie","Hunky Dory","1971",23,"David Bowie|Hunky Dory"],["David Bowie","Station to Station","1976",30,"David Bowie|Station to Station"],["The Smiths","The Queen Is Dead","1986",35,"The Smiths|The Queen Is Dead"],["The Strokes","Is This It","2001",38,"The Strokes|Is This It"],["Sex Pistols","Never Mind the Bollocks Here’s the Sex Pistols","1977",39,"Sex Pistols|Never Mind the Bollocks Here’s the Sex Pistols"],["Radiohead","Kid A","2000",42,"Radiohead|Kid A"],["Michael Jackson","Thriller","1982",46,"Michael Jackson|Thriller"],["Led Zeppelin","Led Zeppelin IV","1971",53,"Led Zeppelin|Led Zeppelin IV"],["Pulp","Different Class","1995",55,"Pulp|Different Class"],["Paul Simon","Graceland","1986",56,"Paul Simon|Graceland"],["Pink Floyd","The Dark Side of the Moon","1973",60,"Pink Floyd|The Dark Side of the Moon"],["Nirvana","In Utero","1993",67,"Nirvana|In Utero"],["Oasis","(What’s the Story) Morning Glory?","1995",72,"Oasis|(What’s the Story) Morning Glory?"],["Oasis","Definitely Maybe","1994",74,"Oasis|Definitely Maybe"],["Joy Division","Unknown Pleasures","1979",81,"Joy Division|Unknown Pleasures"],["Guns N' Roses","Appetite For Destruction","1987",84,"Guns N' Roses|Appetite For Destruction"],["The Stone Roses","The Stone Roses","1989",101,"The Stone Roses|The Stone Roses"],["The Who","Who's Next?","1971",110,"The Who|Who's Next?"],["Green Day","Dookie","1994",123,"Green Day|Dookie"],["Blur","Parklife","1994",127,"Blur|Parklife"],["New Order","Power, Corruption & Lies","1983",135,"New Order|Power, Corruption & Lies"],["Pearl Jam","Ten","1992",141,"Pearl Jam|Ten"],["Arctic Monkeys","Whatever People Say I Am, That's What I'm Now","2005",149,"Arctic Monkeys|Whatever People Say I Am, That's What I'm Now"],["Nirvana","MTV Unplugged in New York","1994",150,"Nirvana|MTV Unplugged in New York"],["Blur","Modern Life Is Rubbish","1993",156,"Blur|Modern Life Is Rubbish"],["Manic Street Preachers","The Holy Bible","1994",159,"Manic Street Preachers|The Holy Bible"],["Weezer","Weezer (Blue Album)","1994",161,"Weezer|Weezer (Blue Album)"],["Bob Marley & The Wailers","Legend: The Best of Bob Marley and The Wailers","1984",163,"Bob Marley & The Wailers|Legend: The Best of Bob Marley and The Wailers"],["Simon and Garfunkel","Bridge Over Troubled Water","1970",166,"Simon and Garfunkel|Bridge Over Troubled Water"],["The White Stripes","Elephant","2003",175,"The White Stripes|Elephant"],["Bruce Springsteen","Born in the U.S.A.","1984",177,"Bruce Springsteen|Born in the U.S.A."],["Coldplay","A Rush of Blood to the Head","2002",192,"Coldplay|A Rush of Blood to the Head"],["Queens of the Stone Age","Songs For The Deaf","2002",198,"Queens of the Stone Age|Songs For The Deaf"],["The Smiths","Hatful of Hollow","1984",207,"The Smiths|Hatful of Hollow"],["U2","Achtung Baby","1991",239,"U2|Achtung Baby"],["Queen","A Night at the Opera","1975",245,"Queen|A Night at the Opera"],["Verve","Urban Hymns","1997",249,"Verve|Urban Hymns"],["Blur","Blur","1997",259,"Blur|Blur"],["The Police","Synchronicity","1983",291,"The Police|Synchronicity"],["Cat Stevens","Tea for the Tillerman","1970",353,"Cat Stevens|Tea for the Tillerman"],["Green Day","American Idiot","2004",410,"Green Day|American Idiot"],["Coldplay","Parachutes","2000",447,"Coldplay|Parachutes"],["Arctic Monkeys","AM","2013",480,"Arctic Monkeys|AM"],["Paul McCartney and Wings","Band on the Run","1973",539,"Paul McCartney and Wings|Band on the Run"],["The Beatles","Let It Be","1970",557,"The Beatles|Let It Be"],["Oasis","Be Here Now","1997",640,"Oasis|Be Here Now"],["ABBA","Arrival","1976",692,"ABBA|Arrival"],["Sinéad O’Connor","I Do Not Want What I Haven’t Got","1990",716,"Sinéad O’Connor|I Do Not Want What I Haven’t Got"],["Killers","Hot Fuss","2004",777,"Killers|Hot Fuss"]]};
-  const CELLS='ABCDEFGHIJ';
+  const CELLS='ABCDEFGHIJ',PI=Math.PI;
   const LU=VW.L.map((r,i)=>({a:r[0],t:r[1],y:r[2],d:r[3]||1,c:r[4],ex:r[5],k:r[6],n:i+1,box:'L'}));
   const BYC={};LU.forEach(x=>{(BYC[x.c]=BYC[x.c]||[]).push(x)});Object.values(BYC).forEach(a=>a.forEach((x,i)=>{x.p=i+1;x.of=a.length}));
   const OA=VW.O.map((r,i)=>({a:r[0],t:r[1],y:r[2],rk:r[3],k:r[4],p:i+1,of:VW.O.length,box:'O',d:1,ex:1}));
   const ALL=[...LU,...OA];
   const EXACT=new Set(LU.filter(x=>x.ex).map(x=>x.c));
+  const covU=k=>{const id=LC[k];return id?(COVD[id]||`${BASE}c/l/${id}.webp`):(COV[k]||'')};
+  const NEU=['#111111','#ece6d6','#262626','#f4f1ea','#1d1d2b'];
+  const spc=x=>{const h=hash(x.k);return h%3===0?NEU[h%NEU.length]:art(x.t+x.a).bg};
   const shelfOf=c=>CELLS.indexOf(c)<5?tx('מדף עליון','top shelf'):tx('מדף תחתון','bottom shelf');
-  const spines=(arr,w)=>arr.map(x=>`<i style="background:${art(x.t+x.a).bg};height:${62+hash(x.k)%30}%;width:${w+(x.d-1)*1.6}px"></i>`).join('');
-  const cabHTML=(btn,hot)=>{const tag=btn?'button type="button"':'div';const et=btn?'button':'div';
-    return `<div class="cab">${[0,1].map(s=>`<div class="shelf">${CELLS.slice(s*5,s*5+5).split('').map(c=>{const a=BYC[c]||[];
-      return `<${tag} class="cell${EXACT.has(c)?'':' est'}${hot===c?' hot':''}" data-c="${c}"${btn?` aria-pressed="false" aria-label="${tx('תא','Cell')} ${c}"`:''}><b>${c}</b><small>${a.length}</small>${spines(a,4)}<span class="lip"></span></${et}>`}).join('')}</div>`).join('')}</div>`};
-  const crateHTML=(btn,hot)=>{const tag=btn?'button type="button"':'div';const et=btn?'button':'div';
-    return `<${tag} class="crate${hot?' hot':''}" id="${btn?'wh-crate':'wh-crate2'}"${btn?' aria-pressed="false"':''}><div class="cr-in">${spines(OA,3)}</div><div class="cr-front">OASIS · DEFINITELY MAYBE<small>${tx(`ארגז הרשימות · ${OA.length} תקליטים לפי סדר החוברת`,`The lists crate · ${OA.length} records in booklet order`)}</small></div></${et}>`};
-  $('#wh-sub').textContent=tx(`כל התקליטים שלי במקום אחד: ${LU.length} בארון Luna ו-${OA.length} בארגז Oasis. לוחצים על עטיפה, והיד שולפת את התקליט ומראה מאיפה הוא יצא. תאים A ו-B כבר מדויקים, ו-C עד J עדיין בהערכה.`,
-    `All my records in one place: ${LU.length} in the Luna cabinet and ${OA.length} in the Oasis crate. Click a cover and the hand pulls the record out and shows where it came from. Cells A and B are exact; C to J are still an estimate.`);
-  $('#wh-map').innerHTML=`<div>${cabHTML(true)}<div class="cab-cap"><span>${tx('מדף עליון: A–E · מדף תחתון: F–J · מימין לשמאל','Top shelf: A–E · bottom shelf: F–J · right to left')}</span><span>${tx('מסגרת מקווקוות = משוער','Dashed = estimate')}</span></div></div>${crateHTML(true)}`;
+  const f1=n=>Math.round(n*10)/10;
+
+  /* ---- Luna: a half-drum of solid oak, two levels, 5 cells each, records spine-out ---- */
+  const CX=500,RX=440,RY=62,LV=[[70,360],[360,640]],T=[16,16,24];
+  const X=t=>CX+RX*Math.cos(t), ARC=(y,t)=>y+RY*Math.sin(t);
+  const arcPts=(y,t0,t1,n)=>{const a=[];for(let i=0;i<=n;i++){const t=t0+(t1-t0)*i/n;a.push(f1(X(t))+','+f1(ARC(y,t)))}return a};
+  function lunaSVG(id,hot){
+    let s=`<svg class="luna-svg" viewBox="0 0 1000 800" role="img" aria-label="${tx('ארון Luna','Luna cabinet')}"><defs>
+      <pattern id="${id}sl" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#b98a55"/><rect width="2" height="10" fill="#8f6538"/><rect x="7" width="1" height="10" fill="#a87a47"/></pattern>
+      <linearGradient id="${id}sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".28" stop-color="#000" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="${id}oak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a86c"/><stop offset="1" stop-color="#a8743f"/></linearGradient>
+      <linearGradient id="${id}leg" x1="0" x2="1"><stop offset="0" stop-color="#b9824a"/><stop offset="1" stop-color="#8a5a2c"/></linearGradient></defs>`;
+    const yb=LV[1][1];let lab='';
+    [[X(PI*.86),ARC(yb,PI*.86)+T[2],-34],[CX,ARC(yb,PI/2)+T[2],0],[X(PI*.14),ARC(yb,PI*.14)+T[2],34]].forEach(([x,y,dx])=>{
+      s+=`<polygon points="${f1(x-13)},${f1(y-4)} ${f1(x+13)},${f1(y-4)} ${f1(x+dx+6)},${f1(y+128)} ${f1(x+dx-6)},${f1(y+128)}" fill="url(#${id}leg)"/>`});
+    s+=`<polygon points="${f1(CX-RX-8)},${LV[0][0]} ${f1(CX+RX+8)},${LV[0][0]} ${arcPts(LV[0][0],0,PI,48).join(' ')}" fill="url(#${id}oak)" opacity=".9"/>`;
+    LV.forEach(([yu,yf],lv)=>{
+      const top=yu+T[lv],H=yf-top-10;
+      s+=`<polygon points="${arcPts(top,0,PI,48).join(' ')} ${arcPts(yf,PI,0,48).join(' ')}" fill="url(#${id}sl)"/>`;
+      for(let c=0;c<5;c++){
+        const C=CELLS[lv*5+c],t0=c*PI/5,span=PI/5,recs=BYC[C]||[];
+        const units=recs.reduce((a,x)=>a+1+.55*(x.d-1),0),slot=Math.min(span*.94/Math.max(units,1),span/22);
+        let t=t0+span*.03;
+        recs.forEach(x=>{const w=slot*(1+.55*(x.d-1)),ta=t,tb=t+w*.9;t+=w;
+          s+=`<polygon class="spn" id="${id}-${C}-${x.p}" points="${f1(X(ta))},${f1(ARC(yf,ta))} ${f1(X(tb))},${f1(ARC(yf,tb))} ${f1(X(tb))},${f1(ARC(yf,tb)-H)} ${f1(X(ta))},${f1(ARC(yf,ta)-H)}" fill="${spc(x)}"/>`});
+        if(c)s+=`<line x1="${f1(X(t0))}" y1="${f1(ARC(top,t0))}" x2="${f1(X(t0))}" y2="${f1(ARC(yf,t0))}" stroke="#7a5430" stroke-width="3"/>`;
+      }
+      s+=`<polygon points="${arcPts(top,0,PI,48).join(' ')} ${arcPts(yf,PI,0,48).join(' ')}" fill="url(#${id}sh)" pointer-events="none"/>`;
+      s+=`<polygon points="${arcPts(yu,0,PI,48).join(' ')} ${arcPts(yu+T[lv],PI,0,48).join(' ')}" fill="url(#${id}oak)"/>`;
+      for(let c=0;c<5;c++){const C=CELLS[lv*5+c],t0=c*PI/5,t1=t0+PI/5,tm=(t0+t1)/2;
+        s+=`<polygon class="hit${EXACT.has(C)?'':' est'}${hot===C?' on':''}" data-c="${C}" points="${arcPts(top,t0,t1,10).join(' ')} ${arcPts(yf,t1,t0,10).join(' ')}"><title>${tx('תא','Cell')} ${C}</title></polygon>`;
+        lab+=`<text x="${f1(X(tm))}" y="${f1(ARC(yf,tm)+T[lv+1]-4)}" class="cl">${C}${EXACT.has(C)?'':'~'}</text>`}
+    });
+    s+=`<polygon points="${arcPts(yb,0,PI,48).join(' ')} ${arcPts(yb+T[2],PI,0,48).join(' ')}" fill="url(#${id}oak)"/>`+lab;
+    return s+'</svg>';
+  }
+  /* ---- the lists crate: wooden box, Definitely Maybe printed on the front, records standing inside ---- */
+  function crateSVG(id){
+    const FX=70,FW=440,FY=250,FH=300,DX=-62,DY=-170,u=covU('Oasis|Definitely Maybe');
+    let s=`<svg class="crate-svg" viewBox="0 0 560 590" role="img" aria-label="${tx('ארגז הרשימות','The lists crate')}"><defs>
+      <linearGradient id="${id}cw" x1="0" x2="1"><stop offset="0" stop-color="#9c6a3a"/><stop offset="1" stop-color="#7a4f28"/></linearGradient>
+      <linearGradient id="${id}ct" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a0e"/><stop offset="1" stop-color="#4a301b"/></linearGradient></defs>`;
+    s+=`<polygon points="${FX},${FY} ${FX+FW},${FY} ${FX+FW+DX},${FY+DY} ${FX+DX},${FY+DY}" fill="url(#${id}ct)"/>`;
+    const n=OA.length;
+    for(let i=n-1;i>=0;i--){const x=OA[i],d=(i+.5)/n,ox=FX+DX*d+10,oy=FY+DY*d-16;
+      s+=`<rect class="spn" id="${id}-O-${x.p}" x="${f1(ox)}" y="${f1(oy)}" width="${FW-20}" height="7" rx="1.5" fill="${spc(x)}" stroke="rgba(0,0,0,.35)" stroke-width=".6"/>`}
+    s+=`<polygon points="${FX+DX},${FY+DY} ${FX},${FY} ${FX},${FY+FH} ${FX+DX},${FY+FH+DY}" fill="url(#${id}cw)"/>
+      <text x="${FX+DX/2}" y="${FY+DY/2+190}" fill="#3b2412" font-family="Oswald,Arial Narrow,sans-serif" font-size="26" font-weight="700" direction="ltr" unicode-bidi="bidi-override" transform="rotate(-90 ${FX+DX/2} ${FY+DY/2+190})" text-anchor="middle" opacity=".75">33 RPM</text>
+      <rect x="${FX+DX/2-8}" y="${FY+DY/2+20}" width="16" height="50" rx="8" fill="#2a1a0e" opacity=".85"/>`;
+    s+=`<rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="#7a4f28"/>`+
+      (u?`<image href="${u}" x="${FX+8}" y="${FY+8}" width="${FW-16}" height="${FH-16}" preserveAspectRatio="xMidYMid slice" opacity=".93"/>`:'')+
+      `<rect x="${FX+8}" y="${FY+8}" width="${FW-16}" height="${FH-16}" fill="none" stroke="#5b3a1d" stroke-width="3"/>
+      <rect x="${FX}" y="${FY}" width="${FW}" height="${FH}" fill="url(#${id}cw)" opacity=".22"/>
+      <rect x="${FX}" y="${FY-3}" width="${FW}" height="8" fill="#8a5a2c"/>`;
+    return s+'</svg>';
+  }
+
+  $('#wh-sub').textContent=tx(`כל התקליטים שלי במקום אחד: ${LU.length} בארון Luna ו-${OA.length} בארגז הרשימות. לוחצים על עטיפה, והיד שולפת את התקליט ומראה מאיפה הוא יצא. תאים A ו-B כבר מדויקים, ו-C עד J עדיין בהערכה.`,
+    `All my records in one place: ${LU.length} in the Luna cabinet and ${OA.length} in the lists crate. Click a cover and the hand pulls the record out and shows where it came from. Cells A and B are exact; C to J are still an estimate.`);
+  $('#wh-map').innerHTML=`<figure class="wh-fig">${lunaSVG('m')}<figcaption>${tx('ארון Luna · מדף עליון A–E, מדף תחתון F–J, מימין לשמאל · ~ = משוער','Luna cabinet · top shelf A–E, bottom shelf F–J, right to left · ~ = estimate')}</figcaption></figure>
+    <figure class="wh-fig wh-cr" id="wh-crate" tabindex="0" role="button" aria-pressed="false">${crateSVG('mc')}<figcaption>${tx(`ארגז הרשימות · ${OA.length} התקליטים מרשימות 500 הגדולים, לפי סדר החוברת`,`The lists crate · the ${OA.length} records from the top-500 lists, in booklet order`)}</figcaption></figure>`;
   let F='all',Q='';
   const norm=s=>String(s??'').toLowerCase().replace(/[’']/g,"'");
   function draw(){
     const q=norm(Q).trim();
     const l=ALL.filter(x=>(F==='all'||(F==='L'&&x.box==='L')||(F==='O'&&x.box==='O')||x.c===F)&&(!q||norm(x.a+' '+x.t).includes(q)));
     $('#wh-wall').innerHTML=l.map(x=>{const a=art(x.t+x.a),i=ALL.indexOf(x);
-      const lb=x.box==='O'?`<span class="loc o">OASIS ${x.p}</span>`:`<span class="loc${x.ex?'':' e'}">${x.c}·${x.p}</span>`;
+      const lb=x.box==='O'?`<span class="loc o">★${x.p}</span>`:`<span class="loc${x.ex?'':' e'}">${x.c}·${x.p}</span>`;
       return `<button type="button" class="sleeve" data-i="${i}" style="--c1:${a.bg}" aria-label="${esc(x.a)} · ${esc(x.t)}"><span class="art" style="background:${a.img}"></span>${img(x.k,250)}<span class="t">${esc(x.t)}</span>${lb}</button>`}).join('')||`<p class="wh-note">${tx('לא נמצא תקליט','No record found')}</p>`;
     $('#wh-count').textContent=tx(`${l.length} תקליטים`,`${l.length} records`);
     document.querySelectorAll('#wh-chips .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===F)));
-    document.querySelectorAll('#wh-map .cell').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===F)));
-    const cr=$('#wh-crate');if(cr)cr.setAttribute('aria-pressed',String(F==='O'));
+    document.querySelectorAll('#wh-map .hit[data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===F));
+    const cr=$('#wh-crate');cr.setAttribute('aria-pressed',String(F==='O'));cr.classList.toggle('on',F==='O');
   }
-  $('#wh-chips').innerHTML=[['all',tx('הכול','All'),ALL.length],['L',tx('ארון Luna','Luna cabinet'),LU.length],['O',tx('ארגז Oasis','Oasis crate'),OA.length]].map(([f,l,n])=>`<button type="button" class="chip" data-f="${f}">${l}<small> ${n}</small></button>`).join('');
+  $('#wh-chips').innerHTML=[['all',tx('הכול','All'),ALL.length],['L',tx('ארון Luna','Luna cabinet'),LU.length],['O',tx('ארגז הרשימות','The lists crate'),OA.length]].map(([f,l,n])=>`<button type="button" class="chip" data-f="${f}">${l}<small> ${n}</small></button>`).join('');
   $('#wh-chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){F=b.dataset.f;draw()}});
-  $('#wh-map').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c){F=F===c.dataset.c?'all':c.dataset.c;draw();return}if(e.target.closest('#wh-crate')){F=F==='O'?'all':'O';draw()}});
+  $('#wh-map').addEventListener('click',e=>{const c=e.target.closest('.hit[data-c]');if(c){F=F===c.dataset.c?'all':c.dataset.c;draw();return}if(e.target.closest('#wh-crate')){F=F==='O'?'all':'O';draw()}});
+  $('#wh-crate').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();F=F==='O'?'all':'O';draw()}});
   $('#wh-q').addEventListener('input',e=>{Q=e.target.value;draw()});
   $('#wh-wall').addEventListener('click',e=>{const b=e.target.closest('.sleeve');if(b)pull(ALL[+b.dataset.i])});
 
-  /* the dialog with the hand */
+  /* ---- the dialog: zoom in, flick, hand pulls, sleeve turns, record slides out and spins ---- */
   const D=document.createElement('dialog');D.id='wh-dlg';D.setAttribute('aria-label',tx('איפה התקליט','Where is the record'));document.body.appendChild(D);
   D.addEventListener('click',e=>{if(e.target===D)D.close()});
   const HAND=`<svg viewBox="0 0 100 130" aria-hidden="true"><rect x="27" y="0" width="46" height="36" rx="7" fill="#5b21d6"/><rect x="27" y="28" width="46" height="9" rx="3" fill="#ffd166"/>
 <path d="M22 40 Q20 70 28 80 L72 80 Q80 70 78 40 Q50 32 22 40Z" fill="#f2c39b" stroke="#d39a70" stroke-width="1.5"/>
 <g fill="#f2c39b" stroke="#d39a70" stroke-width="1.5"><rect x="25" y="66" width="12" height="42" rx="6"/><rect x="38" y="68" width="12" height="46" rx="6"/><rect x="51" y="68" width="12" height="45" rx="6"/><rect x="64" y="66" width="11" height="38" rx="5.5"/></g>
 <path d="M76 48 Q92 56 88 78 Q86 86 80 82 Q80 66 72 60Z" fill="#eab48a" stroke="#d39a70" stroke-width="1.5"/></svg>`;
-  let cur=null;
+  let cur=null,anims=[],tmr=0;
   function pull(x){
-    cur=x;const a=art(x.t+x.a);
-    const L=x.box==='L';
-    const big=L?x.c:x.p;
-    const title=L?tx(`ארון Luna · ${shelfOf(x.c)} · תא ${x.c}`,`Luna cabinet · ${shelfOf(x.c)} · cell ${x.c}`):tx('ארגז Oasis · הגדולים מכולם על ויניל','Oasis crate · the greatest on vinyl');
-    const sub=L?tx(`תקליט ${x.p} מתוך ${x.of} בתא · מספר ${x.n} בסדר הכללי מ-A עד Z`,`Record ${x.p} of ${x.of} in the cell · no. ${x.n} in the A–Z order`):tx(`מקום ${x.p} מתוך ${x.of} בארגז · מקום ${x.rk} ברשימת האלבומים`,`Position ${x.p} of ${x.of} in the crate · no. ${x.rk} on the albums list`);
+    cur=x;anims.forEach(a=>{try{a.cancel()}catch(e){}});anims=[];clearTimeout(tmr);
+    const a=art(x.t+x.a),L=x.box==='L';
+    const stamp=L?`${x.c}<small>·${x.p}</small>`:`★<small>${x.p}</small>`;
+    const title=L?tx(`ארון Luna · ${shelfOf(x.c)} · תא ${x.c}`,`Luna cabinet · ${shelfOf(x.c)} · cell ${x.c}`):tx(`ארגז הרשימות · מקום ${x.p} מתוך ${x.of}`,`The lists crate · position ${x.p} of ${x.of}`);
+    const sub=L?tx(`תקליט ${x.p} מתוך ${x.of} בתא, מימין לשמאל · מספר ${x.n} בסדר הכללי מ-A עד Z`,`Record ${x.p} of ${x.of} in the cell, right to left · no. ${x.n} in the A–Z order`):tx(`לפי סדר החוברת "הגדולים מכולם על ויניל" · מקום ${x.rk} ברשימת האלבומים`,`In the order of the "greatest on vinyl" booklet · no. ${x.rk} on the albums list`);
     const tag=L?(x.ex?`<span class="wh-tag">${tx('מיקום מדויק','Exact location')}</span>`:`<span class="wh-tag est">${tx('מיקום משוער, נדייק בהמשך','Estimated location, to be refined')}</span>`):`<span class="wh-tag">${tx('לפי סדר החוברת','Booklet order')}</span>`;
     D.innerHTML=`<button class="x" type="button" aria-label="${tx('סגירה','Close')}">×</button>
-      <div class="wh-stage">${L?cabHTML(false,x.c):crateHTML(false,true)}
-        <div class="wh-sl" style="--c1:${a.bg}"><span class="art" style="background:${a.img}"></span>${img(x.k,500,'loaded')}</div>
-        <div class="wh-hand">${HAND}</div></div>
+      <div class="wh-stage${L?'':' cr'}"><div class="wh-sc">${L?lunaSVG('d',x.c):crateSVG('dc')}</div>
+        <div class="wh-disc"><div class="spin"><span class="lbl">${img(x.k,250,'loaded')}</span></div></div>
+        <div class="wh-sl" style="--c1:${a.bg}"><span class="art" style="background:${a.img}"></span>${img(x.k,500,'loaded')}<span class="edge" style="background:${spc(x)}"></span></div>
+        <div class="wh-hand">${HAND}</div><div class="wh-stamp">${stamp}</div></div>
       <div class="wh-info"><h3><bdi>${esc(x.t)}</bdi></h3><p class="who"><bdi>${esc(x.a)}</bdi>${x.y?' · '+esc(x.y):''}${x.d>1?' · '+x.d+'LP':''}</p>
-        <div class="wh-loc"><div class="big">${big}</div><div class="tx"><b>${title}</b><span>${sub}</span></div></div>${tag}
+        <div class="wh-loc"><div class="tx"><b>${title}</b><span>${sub}</span></div></div>${tag}
         <div class="wh-btns"><button type="button" class="pri" data-act="again">${tx('לשלוף שוב','Pull again')}</button><button type="button" data-act="close">${tx('סגירה','Close')}</button></div></div>`;
     D.querySelector('.x').onclick=()=>D.close();
     D.querySelector('[data-act=close]').onclick=()=>D.close();
     D.querySelector('[data-act=again]').onclick=()=>pull(cur);
     if(!D.open){if(D.showModal)D.showModal();else D.setAttribute('open','')}
-    requestAnimationFrame(()=>requestAnimationFrame(animate));
+    setTimeout(animate,20);
   }
   function animate(){
-    const st=D.querySelector('.wh-stage'),sl=D.querySelector('.wh-sl'),hd=D.querySelector('.wh-hand'),info=D.querySelector('.wh-info');
-    const sr=st.getBoundingClientRect();
-    let tr;if(cur.box==='L'){tr=st.querySelector(`.cell[data-c="${cur.c}"]`).getBoundingClientRect()}else{const r=st.querySelector('.cr-in').getBoundingClientRect();const f=(cur.p-.5)/cur.of;const w=Math.min(r.width*.3,90);tr={left:r.left+Math.max(0,Math.min(r.width-w,r.width*(1-f)-w/2)),top:r.top,width:w,height:r.height}}
-    const pt=parseFloat(getComputedStyle(st).paddingTop)||260;const W=Math.min(sr.width*.6,(pt-22)/1.5);
-    const fl=(sr.width-W)/2,ft=pt-W-22;
-    const w0=tr.width*.8,s0=w0/W;
-    const x0=tr.left-sr.left+(tr.width-w0)/2,y0=tr.top-sr.top+tr.height*.28;
-    const sx=x0-fl,sy=y0-ft,up=w0*.9;
-    Object.assign(sl.style,{left:fl+'px',top:ft+'px',width:W+'px',height:W+'px',transformOrigin:'0 0'});
-    const HW=W*.5,HH=HW*1.3;hd.style.width=HW+'px';
-    hd.style.left='0px';hd.style.top='0px';hd.style.transformOrigin='0 0';
-    const hk=(tx_,ty_,s,hs,op)=>{const cx=fl+tx_+W*s/2,top=ft+ty_;return {transform:`translate(${cx-HW*hs/2}px,${top+W*s*.14-HH*hs*.83}px) scale(${hs})`,opacity:op}};
-    const hs0=Math.max(.45,s0*1.6);const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const done=()=>{info.classList.add('on')};
-    if(red||!sl.animate){sl.style.transform='none';hd.style.opacity='0';done();return}
-    const T=2700;
-    sl.animate([
-      {transform:`translate(${sx}px,${sy}px) scale(${s0})`,clipPath:'inset(0 0 62% 0)',offset:0},
-      {transform:`translate(${sx}px,${sy}px) scale(${s0})`,clipPath:'inset(0 0 62% 0)',offset:.42},
-      {transform:`translate(${sx}px,${sy-up}px) scale(${s0})`,clipPath:'inset(0 0 0% 0)',offset:.62},
-      {transform:'translate(0px,0px) scale(1)',clipPath:'inset(0 0 0% 0)',offset:1}],{duration:T,easing:'ease-in-out',fill:'both'});
-    const a=hd.animate([
-      {...hk(sx,-ft-W,s0,hs0,0),offset:0},
-      {...hk(sx,sy,s0,hs0,1),offset:.4},
-      {...hk(sx,sy,s0,hs0,1),offset:.46},
-      {...hk(sx,sy-up,s0,hs0,1),offset:.62},
-      {...hk(0,0,1,1,1),offset:1}],{duration:T,easing:'ease-in-out',fill:'both'});
-    
-    a.onfinish=done;setTimeout(()=>info.classList.add('on'),T);
+    const st=D.querySelector('.wh-stage'),sc=D.querySelector('.wh-sc'),sl=D.querySelector('.wh-sl'),edge=sl.querySelector('.edge'),hd=D.querySelector('.wh-hand'),
+      info=D.querySelector('.wh-info'),disc=D.querySelector('.wh-disc'),spin=disc.querySelector('.spin'),stp=D.querySelector('.wh-stamp');
+    const L=cur.box==='L',sp=D.querySelector(`#${L?'d':'dc'}-${L?cur.c:'O'}-${cur.p}`);
+    const sr=st.getBoundingClientRect(),scr=sc.getBoundingClientRect(),r=sp.getBoundingClientRect();
+    const SW=sr.width,SH=sr.height;
+    const z=L?Math.max(1.3,Math.min(2.2,SH*.32/r.height)):1.8,ox=r.left+r.width/2-scr.left,oy=r.top+r.height/2-scr.top;
+    const zx=SW/2-(scr.left-sr.left+ox),zy=SH*.62-(scr.top-sr.top+oy);
+    sc.style.transformOrigin=`${ox}px ${oy}px`;
+    const P=(px,py)=>[scr.left-sr.left+ox+zx+z*(px-scr.left-ox),scr.top-sr.top+oy+zy+z*(py-scr.top-oy)];
+    const [x0,y0]=P(r.left,r.top),w0=r.width*z,h0=r.height*z;
+    const R0={x:x0,y:y0,w:w0,h:h0};
+    const R1=L?{x:x0,y:y0-h0*.72,w:w0,h:h0}:{x:x0,y:y0-w0*.42,w:w0,h:w0*.42+h0};
+    const W=Math.min(SW*.4,SH*.62),gx=(SW-W*1.55)/2;
+    const R2={x:gx+(EN?0:W*.55),y:(SH-W)/2-6,w:W,h:W};
+    const DX=EN?W*.55:-W*.55;
+    const tf=(R,extra)=>`translate(${R.x}px,${R.y}px) scale(${R.w/W},${R.h/W})${extra||''}`;
+    Object.assign(sl.style,{width:W+'px',height:W+'px'});
+    Object.assign(disc.style,{width:W*.96+'px',height:W*.96+'px',left:R2.x+W*.02+'px',top:R2.y+W*.02+'px'});
+    const HW=Math.max(W*.5,60),HH=HW*1.3;hd.style.width=HW+'px';
+    const hk=(R,hs,op,rot)=>({transform:`translate(${R.x+R.w/2-HW*hs/2}px,${R.y+Math.min(R.h,R.w)*.12-HH*hs*.83}px) scale(${hs}) rotate(${rot||0}deg)`,opacity:op});
+    const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finish=()=>{info.classList.add('on');stp.classList.add('on');spin.classList.add('go')};
+    stp.style.left=(R2.x+W*(EN?.8:-.1))+'px';stp.style.top=(R2.y-W*.1)+'px';
+    if(red||!sl.animate){sc.style.opacity='.22';sl.style.transform=tf(R2);edge.style.opacity='0';disc.style.transform=`translateX(${DX}px)`;hd.style.opacity='0';finish();return}
+    const T=4200,o=ms=>ms/T,go=(el,k,opt)=>{const a=el.animate(k.map(f=>Object.assign({easing:'ease-in-out'},f)),Object.assign({duration:T,fill:'both',easing:'linear'},opt));anims.push(a);return a};
+    go(sc,[{transform:'translate(0px,0px) scale(1)',opacity:1,offset:0},{transform:`translate(${zx}px,${zy}px) scale(${z})`,opacity:1,offset:o(800)},
+      {transform:`translate(${zx}px,${zy}px) scale(${z})`,opacity:1,offset:o(2100)},{transform:'translate(0px,0px) scale(1)',opacity:.22,offset:o(3000)},{transform:'translate(0px,0px) scale(1)',opacity:.22,offset:1}]);
+    const sib=[...D.querySelectorAll(`[id^="${L?'d':'dc'}-${L?cur.c:'O'}-"]`)].filter(e=>e!==sp);
+    sib.forEach((e,i)=>{go(e,[{transform:'translateY(0px)'},{transform:`translateY(${L?-14:-8}px)`,offset:.45},{transform:'translateY(0px)'}],{duration:240,delay:850+(i%14)*28,fill:'none'})});
+    go(sp,[{opacity:1,offset:0},{opacity:1,offset:o(1500)},{opacity:0,offset:o(1510)},{opacity:0,offset:1}]);
+    go(sp,[{transform:'translateY(0px)'},{transform:`translateY(${L?-22:-14}px)`,offset:.5},{transform:'translateY(0px)'}],{duration:420,delay:1250,fill:'none'});
+    go(sl,[{transform:tf(R0),opacity:0,offset:0},{transform:tf(R0),opacity:0,offset:o(1500)},{transform:tf(R0),opacity:1,offset:o(1510)},
+      {transform:tf(R1),opacity:1,offset:o(2100)},
+      {transform:`translate(${(R1.x+R2.x)/2}px,${R2.y-30}px) scale(.62,.62) perspective(900px) rotateY(${EN?-70:70}deg)`,opacity:1,offset:o(2650)},
+      {transform:tf(R2,' perspective(900px) rotateY(0deg)'),opacity:1,offset:o(3050)},{transform:tf(R2,' perspective(900px) rotateY(0deg)'),opacity:1,offset:1}]);
+    go(edge,[{opacity:1,offset:0},{opacity:1,offset:o(2250)},{opacity:0,offset:o(2700)},{opacity:0,offset:1}]);
+    const far={x:R0.x,y:-HH*1.3,w:R0.w,h:R0.h};
+    go(hd,[{...hk(far,.55,0,-12),offset:0},{...hk(far,.55,0,-12),offset:o(800)},
+      {...hk(R0,.55,1,-4),offset:o(1350)},{...hk(R0,.53,1,0),offset:o(1500)},{...hk(R1,.55,1,0),offset:o(2100)},
+      {...hk({x:R2.x,y:R2.y,w:W,h:W},1,1,6),offset:o(3050)},{...hk({x:R2.x,y:R2.y-W*.6,w:W,h:W},1,0,18),offset:o(3500)},{...hk({x:R2.x,y:R2.y-W*.6,w:W,h:W},1,0,18),offset:1}]);
+    go(disc,[{transform:'translateX(0px)',opacity:0,offset:0},{transform:'translateX(0px)',opacity:0,offset:o(3050)},{transform:'translateX(0px)',opacity:1,offset:o(3100),easing:'cubic-bezier(.2,.8,.2,1)'},{transform:`translateX(${DX}px)`,opacity:1,offset:o(3700)},{transform:`translateX(${DX}px)`,opacity:1,offset:1}]);
+    tmr=setTimeout(()=>{if(D.open)finish()},3550);
   }
   draw();
 })();
