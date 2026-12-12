@@ -619,6 +619,10 @@ nav.top .lang-btn:hover{background:var(--violet);color:#fff}
   .wh-sc{inset:18% 2% 0}
   .wh-stage.cr .wh-sc{inset:16% 12% 0}
 }
+.wh-find{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.wh-findbtn{font:inherit;cursor:pointer;border-radius:999px;padding:7px 16px;border:0;background:var(--sun);color:#1b1233;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.wh-findbtn small{font-weight:400;margin-inline-start:8px;opacity:.8;direction:ltr;unicode-bidi:isolate}
+.wh-findbtn:hover{filter:brightness(1.05);transform:translateY(-1px)}
 </style>
 </head>
 <body>
@@ -1173,6 +1177,7 @@ function openAlbum(r,silent){
    ${key.f?`<p style="margin:0 0 14px"><span style="color:var(--muted)">${tx('פורמט באוסף:','Format in the collection:')}</span> <bdi>${esc(key.f)}</bdi></p>`:''}
    ${TRK[key.a+'|'+key.t]?tracksHTML(key.a+'|'+key.t):(songs.length?`<div style="color:var(--muted);font-size:.85rem">${tx('שירים מהאלבום ברשימת השירים','Songs from this album on the song list')}</div><ul>${songs.map(s=>`<li><bdi>${esc(s[1])}</bdi><span class="tag ${s[8]?(s[10]?'via':'own'):'no'}">${RK}${s[0]}</span></li>`).join('')}</ul>`:'')}
   </div>`,li,silent);
+  window.WH_BTN&&WH_BTN(key.a+'|'+key.t);
 }
 function openSong(s,silent){
   if(!s)return;
@@ -1181,6 +1186,7 @@ function openSong(s,silent){
    ${LKS(s)?`<div style="margin:0 0 14px">${LKS(s).replace('class="lk"','class="lk big"')}</div>`:''}
    ${s[8]?`<p style="margin:0"><span style="color:var(--muted)">${tx('נמצא באוסף ב:','In the collection on:')}</span> <bdi>${esc(s[10]||s[3])}</bdi>${s[9]?` · <bdi>${esc(s[9])}</bdi>`:''}</p>`:''}
   </div>`,'#s/'+s[0],silent);
+  if(s[8]&&fa&&window.WH_BTN)WH_BTN(fa.length===4?fa[1]+'|'+fa[0]:fa[2]+'|'+fa[1]);
 }
 
 
@@ -1578,6 +1584,17 @@ if(location.hash==='#gaon')[300,1500].forEach(t=>setTimeout(()=>{const g=documen
     go(disc,[{transform:'translateX(0px)',opacity:0,offset:0},{transform:'translateX(0px)',opacity:0,offset:o(3050)},{transform:'translateX(0px)',opacity:1,offset:o(3100),easing:'cubic-bezier(.2,.8,.2,1)'},{transform:`translateX(${DX}px)`,opacity:1,offset:o(3700)},{transform:`translateX(${DX}px)`,opacity:1,offset:1}]);
     tmr=setTimeout(()=>{if(D.open)finish()},3550);
   }
+  /* ---- "where is the record" button inside any album / song dialog ---- */
+  const nk=k=>String(k||'').toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
+  const BYK={};ALL.forEach(x=>{(BYK[nk(x.k)]=BYK[nk(x.k)]||[]).push(x)});
+  window.WH_BTN=function(k){
+    const xs=BYK[nk(k)];if(!xs)return;
+    const body=document.querySelector('#dlg-in .dlg-body');if(!body||body.querySelector('.wh-find'))return;
+    const w=document.createElement('div');w.className='wh-find';
+    w.innerHTML=xs.map((x,i)=>`<button type="button" class="wh-findbtn" data-i="${i}">📍 ${tx('איפה התקליט','Find the record')}<small>${x.box==='O'?tx('ארגז הרשימות','Lists crate')+' ★'+x.p:'Luna · '+x.c+'·'+x.p}</small></button>`).join('');
+    w.addEventListener('click',e=>{const b=e.target.closest('.wh-findbtn');if(b)pull(xs[+b.dataset.i])});
+    const by=body.querySelector('.by');if(by)by.after(w);else body.prepend(w);
+  };
   draw();
 })();
 
