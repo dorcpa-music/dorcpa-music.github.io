@@ -1327,6 +1327,7 @@ $('#tbl').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=
   const det=document.createElement('tr');det.className='det';
   det.innerHTML=`<td colspan="${tr.children.length}">${tracksHTML(key)}</td>`;
   tr.after(det);tr.classList.add('open');tr.setAttribute('aria-expanded','true');
+  window.WH_BTN&&WH_BTN(key,det.firstElementChild);
 });
 setTab('a');
 if(location.hash==='#gaon')[300,1500].forEach(t=>setTimeout(()=>{const g=document.getElementById('gaon');g&&g.scrollIntoView({block:'start'})},t));
@@ -1587,13 +1588,13 @@ if(location.hash==='#gaon')[300,1500].forEach(t=>setTimeout(()=>{const g=documen
   /* ---- "where is the record" button inside any album / song dialog ---- */
   const nk=k=>String(k||'').toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
   const BYK={};ALL.forEach(x=>{(BYK[nk(x.k)]=BYK[nk(x.k)]||[]).push(x)});
-  window.WH_BTN=function(k){
+  window.WH_BTN=function(k,host){
     const xs=BYK[nk(k)];if(!xs)return;
-    const body=document.querySelector('#dlg-in .dlg-body');if(!body||body.querySelector('.wh-find'))return;
+    const body=host||document.querySelector('#dlg-in .dlg-body');if(!body||body.querySelector('.wh-find'))return;
     const w=document.createElement('div');w.className='wh-find';
     w.innerHTML=xs.map((x,i)=>`<button type="button" class="wh-findbtn" data-i="${i}">📍 ${tx('איפה התקליט','Find the record')}<small>${x.box==='O'?tx('ארגז הרשימות','Lists crate')+' ★'+x.p:'Luna · '+x.c+'·'+x.p}</small></button>`).join('');
     w.addEventListener('click',e=>{const b=e.target.closest('.wh-findbtn');if(b)pull(xs[+b.dataset.i])});
-    const by=body.querySelector('.by');if(by)by.after(w);else body.prepend(w);
+    const by=host?null:body.querySelector('.by');if(by)by.after(w);else body.prepend(w);
   };
   draw();
 })();
