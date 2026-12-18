@@ -761,11 +761,11 @@ nav.top .lang-btn:hover{background:var(--violet);color:#fff}
 </div></section>
 
 <section class="band" id="playlist"><div class="wrap">
-  <div class="sec-head"><div class="side">▶</div><h2 data-en="Doron&#x27;s Playlist">הפלייליסט של דורון</h2><p data-en="The 100 highest-ranked songs from the lists that are already in the collection, in combined-ranking order.">מאה השירים המדורגים ביותר מהרשימות שכבר נמצאים באוסף, לפי סדר הדירוג המשולב.</p></div>
+  <div class="sec-head"><div class="side">▶</div><h2 data-en="Doron&#x27;s Playlist">הפלייליסט של דורון</h2><p data-en="Places 1 to 100 in the combined ranking, whether they are in the collection or not.">מקומות 1 עד 100 בדירוג המשולב, בין אם הם באוסף ובין אם לא.</p></div>
   <div class="grid">
     <div class="card span-5 pl-how">
       <h3 data-en="Listen on Spotify">האזינו ב-Spotify</h3>
-      <p class="note" data-en="The 100 best songs according to Doron, in one playlist.">מאה השירים הטובים ביותר לפי דורון, בפלייליסט אחד.</p>
+      <p class="note" data-en="The 100 greatest songs of the combined ranking, in one playlist.">מאה השירים הגדולים בדירוג המשולב, בפלייליסט אחד.</p>
       <a class="pl-copy" href="https://open.spotify.com/playlist/63rcctPCswMrsVokuyFmgw?si=392050c3dd464047" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none" data-en="Open the playlist on Spotify">פתיחת הפלייליסט ב-Spotify</a>
       <div id="pl-embed"></div>
     </div>
@@ -1388,7 +1388,7 @@ if(location.hash==='#gaon')[300,1500].forEach(t=>setTimeout(()=>{const g=documen
 /* ---------- playlist ---------- */
 (function(){
   const PLAYLIST="https://open.spotify.com/playlist/63rcctPCswMrsVokuyFmgw?si=392050c3dd464047";
-  const T=S.filter(s=>s[8]).slice(0,100), withLink=T.filter(s=>SPT[s[0]]);
+  const T=S.filter(s=>s[0]<=100), withLink=T.filter(s=>SPT[s[0]]);
   $('#pl-count').textContent=`(${T.length})`;
   $('#pl-list').innerHTML=T.map(s=>`<li data-s="${s[0]}" tabindex="0" data-kbd role="button"><span class="nl-m"><b><bdi>${esc(s[1])}</bdi></b><span><bdi>${esc(s[2])}</bdi><span class="rkp"> · ${RK}${s[0]}</span></span></span>${LKS(s)}</li>`).join('');
   $('#pl-list').addEventListener('click',e=>{if(e.target.closest('a'))return;const li=e.target.closest('li[data-s]');if(li)openSong(SBYID[li.dataset.s])});
